@@ -8,6 +8,11 @@ InfraCanvas releases are published through GitHub Releases.
 - Release page: https://github.com/RamenPacket84/InfraCanvas/releases/tag/v0.1.0
 - DMG: https://github.com/RamenPacket84/InfraCanvas/releases/download/v0.1.0/InfraCanvas-0.1.0.dmg
 
+## Requirements
+
+- macOS 14.0 or later.
+- No separate SF Symbols installation is required. InfraCanvas uses the symbols provided by macOS and automatically falls back to a built-in symbol when a newer symbol is unavailable.
+
 ## Release Notes
 
 ### 0.1.0

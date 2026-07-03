@@ -1,5 +1,10 @@
 # Getting Started
 
+## Requirements
+
+- macOS 14.0 or later.
+- No separate SF Symbols installation is required. InfraCanvas uses the symbols provided by macOS and automatically falls back to a built-in symbol when a newer symbol is unavailable.
+
 ## Install From The DMG
 
 1. Download the latest DMG from the [[Releases]] page.
@@ -7,7 +12,7 @@
 3. Drag `InfraCanvas.app` into `Applications`.
 4. Launch InfraCanvas.
 
-Early releases may not be notarized. macOS may show a security warning the first time you open the app.
+The GitHub release DMG is Developer ID signed and Apple-notarized.
 
 ## Create A Board
 
@@ -38,4 +43,3 @@ Connector style controls the route shape:
 - Elbow
 
 These are separate so a connector can be, for example, `Wi-Fi + Elbow` or `Ethernet + Straight`.
-
