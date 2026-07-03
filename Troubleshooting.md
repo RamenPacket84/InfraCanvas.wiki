@@ -2,9 +2,9 @@
 
 ## macOS says the app cannot be opened
 
-Early releases may not be notarized. If macOS blocks the app on first launch, this is usually Gatekeeper reacting to an unsigned or non-notarized build.
+The GitHub release DMG is Developer ID signed and Apple-notarized. If macOS blocks the app on first launch, make sure the app was downloaded from the current GitHub release rather than copied from a local development build.
 
-For broader distribution, the project should move to Developer ID signing and notarization.
+Locally built development copies may still trigger Gatekeeper warnings because they are not part of the signed and notarized release package.
 
 ## Xcode shows multiple macOS destinations
 
@@ -31,4 +31,3 @@ If running in a restricted environment, Swift may fail because it cannot write m
 ## Dragging feels wrong after connecting components
 
 After creating a connector, InfraCanvas should return to Select mode. If dragging starts another connector instead, make sure you are on a current release.
-

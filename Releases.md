@@ -28,7 +28,6 @@ Includes:
 
 ## Signing And Notarization
 
-Early release DMGs may not be notarized. If a build is unsigned or only locally signed, macOS Gatekeeper may warn on first launch.
+The downloadable DMG is Developer ID signed and Apple-notarized. Gatekeeper should identify it as coming from a Notarized Developer ID source.
 
-Future broader releases should use Developer ID signing and notarization.
-
+If a locally built development copy is shared outside the release process, macOS may still warn because that copy was not signed and notarized for distribution.
