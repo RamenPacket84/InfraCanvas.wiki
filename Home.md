@@ -9,9 +9,6 @@ This wiki is the companion documentation space for usage notes, release guidance
 - [[Getting Started]]
 - [[Screenshots]]
 - [[Releases]]
-- [[Building From Source]]
-- [[Troubleshooting]]
-- [[Roadmap]]
 
 ## Project Links
 
