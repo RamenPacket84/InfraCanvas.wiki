@@ -9,7 +9,7 @@ Likely future areas:
 - Board templates
 - Improved import/export workflows
 - Additional keyboard-driven editing
-- Website documentation and release links through ramenpacket.com
+- Clearer documentation on the website and in this wiki
 - Release automation and versioned update notes
 
 The roadmap is intentionally lightweight. GitHub Issues should become the source of truth as the project grows.
