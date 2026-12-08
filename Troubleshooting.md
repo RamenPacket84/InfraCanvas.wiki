@@ -6,6 +6,10 @@ The GitHub release DMG is Developer ID signed and Apple-notarized. If macOS bloc
 
 Locally built development copies may still trigger Gatekeeper warnings because they are not part of the signed and notarized release package.
 
+## Older InfraCanvas versions cannot open a v0.3.0 board
+
+InfraCanvas 0.3.0 introduced document schema v8 to support multi-page boards, new shapes, zones, curved connectors, and Shape Data metadata. InfraCanvas 0.3.0 opens boards saved by earlier releases seamlessly, while older versions will reject newer schema v8 files to prevent data loss.
+
 ## Xcode shows multiple macOS destinations
 
 This warning is usually harmless:
