@@ -1,6 +1,6 @@
 # InfraCanvas Wiki
 
-InfraCanvas is a native, local-first macOS diagramming app for mapping cloud architectures, network topologies, workflows, and system designs—with rich shapes, VPC/subnet zones, smart connectors, multi-page boards, Mermaid interop, AI workflow support, and PNG/PDF/SVG export.
+InfraCanvas is a native, local-first macOS diagramming app for mapping cloud architectures, network topologies, workflows, and system designs—with rich shapes, VPC/subnet zones, smart connectors, multi-page boards, Terraform import, Mermaid interop, AI workflow support, and PNG/PDF/SVG export.
 
 Scroll through the complete guide below, or use the section links in the right sidebar to jump straight to any topic.
 
@@ -12,9 +12,11 @@ Scroll through the complete guide below, or use the section links in the right s
 
 ## Getting Started
 
+Already have Terraform files? [Import a project or try the three-tier AWS example](Home#import-terraform-configurations).
+
 ### Requirements
 
-- **macOS 14.0 (Sonoma) or later.**
+- **macOS 14.0 (Sonoma) or later.** The v0.4.0 download supports Apple silicon and Intel Macs.
 - No separate SF Symbols installation is required. InfraCanvas uses the symbols provided by macOS and automatically falls back to a built-in symbol when a newer symbol is unavailable.
 
 ### Install from the DMG
@@ -51,6 +53,61 @@ Every GitHub release DMG is Developer ID signed and Apple-notarized.
 Connector type and style are independent—so a link can be `Wi-Fi + Elbow`, `Fiber + Curved`, or `Ethernet + Straight`—with customizable start/end arrowheads and semicircular line jumps across crossings.
 
 To add a manual bend point, right-click an elbow connector and choose **Add Bend Here**. Drag the bend handle to reposition it, or choose **Reset to Automatic Route** to return to automatic routing.
+
+---
+
+## Import Terraform configurations
+
+Turn a Terraform project into an editable InfraCanvas diagram with **File → Import → Terraform Configuration…**. Everything runs locally on your Mac. You can use this feature without installing Terraform or signing in to a cloud account.
+
+### Try the three-tier AWS example
+
+1. Download the [v0.4.0 source ZIP](https://github.com/RamenPacket84/InfraCanvas/archive/refs/tags/v0.4.0.zip) and unzip it. The [sample folder](https://github.com/RamenPacket84/InfraCanvas/tree/v0.4.0/Tests/InfraCanvasTests/Fixtures/ThreeTier) is under `Tests/InfraCanvasTests/Fixtures/ThreeTier`.
+2. Choose **File → Import → Terraform Configuration…**, select the **ThreeTier** folder and click **Review**. Selecting the folder includes both `network.tf` and `services.tf`.
+3. Keep **Architecture View** and **New Document** selected. Expand the warning to see why the `application_ami` input has no value. You can import this example without supplying an AMI.
+4. Click **Import**. Double-click a title to edit it, or select a shape and open **Shape Data** in the inspector to find its Terraform address. Press `Command-S` to save the new `.infracanvas` document.
+
+![Import preview for the two-file AWS example showing resource counts, diagram style and destination](TerraformPreview.png)
+
+The preview detects **23 resources**. With the default settings, 7 become components and 7 become zones. Three are filtered out and six contribute associations or metadata. The resulting diagram has 10 connections.
+
+![Generated diagram showing a load balancer forwarding through a target group to two EC2 instances in separate Availability Zones, with a database in the same VPC](TerraformThreeTier.png)
+
+Follow the solid arrows from **Front ALB** through **App Target Group** to **App 01** and **App 02**. The dashed links from **Postgres** show DB subnet group membership. They establish neither replication nor application traffic. The example contains no confirmed connection from the application servers to the database.
+
+### Choose a diagram style
+
+| View | When to use it | How to read it |
+| --- | --- | --- |
+| **Architecture View** | Present services and network boundaries. | VPC and subnet zones show placement. Solid arrows show configured forwarding or integrations. Dashed lines show associations and permissions. |
+| **Dependency View** | Trace what a resource references or depends on. | Dashed arrows point from each consumer to its prerequisites, including explicit `depends_on` entries. If a condition is unknown, both possible branches can appear. |
+
+Switch views in the preview to compare the counts. The example produces **13 components, 7 zones and 28 connections** in Dependency View with its default settings. Changing options reuses the analyzed configuration.
+
+### Choose a destination
+
+| Destination | Result |
+| --- | --- |
+| **New Document** | Opens a separate unsaved diagram and leaves your current document unchanged. |
+| **New Page in Current Document** | Adds a uniquely named page and switches to it. |
+| **Current Board** | Places the imported diagram beside existing content and selects the new shapes. |
+
+Use `Command-Z` to undo a page or board import in one step. Reimporting adds a fresh copy. Edits in InfraCanvas and changes to the Terraform files stay independent.
+
+### Advanced options
+
+- Keep **Automatically arrange components**, **Group by VPC** and **Group by subnet** enabled for the default layout. Resources spanning several subnets appear once at their shared level.
+- Include **security groups**, **IAM resources** or **data sources** when you need more detail. These are hidden by default.
+- **Include supporting resources** gives records such as listeners their own shapes. It defaults to on in Dependency View and off in Architecture View.
+- Turn off **Show component subtitles** to simplify labels. Turn off **Show infrastructure associations** in Architecture View to hide neutral links while keeping forwarding arrows.
+
+### Supported files and privacy
+
+Select a project folder to read its visible `.tf` files, or choose a single `.tf` file to exclude its siblings. InfraCanvas follows accessible local modules within the project. It skips remote downloads, state files and `.tfvars` files. It never runs Terraform, initializes providers or executes commands from your configuration.
+
+InfraCanvas has [49 AWS resource mappings](https://github.com/RamenPacket84/InfraCanvas/blob/v0.4.0/Docs/TerraformImport.md#mapping-and-display). Unmapped resources use generic editable shapes. The diagram reflects what can be inferred from the configuration. It does not query deployed infrastructure.
+
+Mark sensitive inputs in Terraform. Review titles and Shape Data before sharing a diagram, since ordinary names, source filenames, resource identifiers and network ranges can reveal details about your environment.
 
 ---
 
@@ -140,7 +197,7 @@ Gives you full access to zones/containers, SF Symbols, colors, typed connectors 
 Best when you want the fastest possible copy-paste flow without saving a JSON file.
 
 1. Ask your AI assistant for a Mermaid flowchart (`flowchart LR` or `graph TD`) with `subgraph` sections and labeled edges.
-2. In InfraCanvas, choose **File → Import Mermaid…**, paste the Mermaid snippet, and click **Import Diagram**.
+2. In InfraCanvas, choose **File → Import → Mermaid…**, paste the Mermaid snippet, and click **Import Diagram**.
 3. InfraCanvas automatically creates the components, zones, and connectors and lays them out for you.
 
 ### Example Prompts to Try
@@ -267,13 +324,20 @@ InfraCanvas releases are published through [GitHub Releases](https://github.com/
 
 ### Latest Release
 
-- **Version:** `0.3.1` (build 7)
-- **Release page:** https://github.com/RamenPacket84/InfraCanvas/releases/tag/v0.3.1
-- **DMG:** https://github.com/RamenPacket84/InfraCanvas/releases/download/v0.3.1/InfraCanvas-0.3.1.dmg
+**[InfraCanvas 0.4.0](https://github.com/RamenPacket84/InfraCanvas/releases/tag/v0.4.0) · Build 8**
 
-The downloadable DMG is Developer ID signed and Apple-notarized. Gatekeeper identifies it as coming from a **Notarized Developer ID** source.
+[Download InfraCanvas-0.4.0.dmg](https://github.com/RamenPacket84/InfraCanvas/releases/download/v0.4.0/InfraCanvas-0.4.0.dmg) for Apple silicon and Intel Macs running macOS 14 or later.
+
+The DMG is Developer ID signed and notarized by Apple. You can compare the output of `shasum -a 256 ~/Downloads/InfraCanvas-0.4.0.dmg` with the SHA-256 checksum in the release notes.
 
 ### Release Notes
+
+#### 0.4.0
+
+- [Import Terraform configurations](Home#import-terraform-configurations) as editable AWS architecture or dependency diagrams. Preview resources and warnings before choosing a destination.
+- Find Mermaid under **File → Import → Mermaid…**.
+- Large diagrams route connectors faster. Selection exports preserve board settings, including line jumps.
+- Document validation, save handling, clipboard operations and page history have additional safeguards.
 
 #### 0.3.1
 - **In-App AI Workflow Guide (`Help → Using AI with InfraCanvas…`)**: Added a native macOS Help tutorial covering both AI CLI/coding agents and Web/Desktop AI chat + Mermaid import workflows, with example prompts and direct Wiki links.
@@ -308,9 +372,20 @@ The downloadable DMG is Developer ID signed and Apple-notarized. Gatekeeper iden
 
 The GitHub release DMG is Developer ID signed and Apple-notarized. If macOS blocks the app on first launch, make sure the app was downloaded from the current [GitHub release](https://github.com/RamenPacket84/InfraCanvas/releases/latest) rather than copied from a local development build.
 
-### Older InfraCanvas versions cannot open a v0.3.x board
+### Terraform resources or connections are missing
 
-InfraCanvas 0.3.0 introduced document schema v8 to support multi-page boards, new shapes, zones, curved connectors, and Shape Data metadata. InfraCanvas 0.3.x opens boards saved by earlier releases seamlessly, while older versions reject newer schema v8 files to prevent data loss.
+- If you chose one file, try its project folder to include sibling `.tf` files. Ensure any referenced local modules are accessible inside the project.
+- Expand the warnings in the preview. Missing defaults, remote modules and unsupported expressions can leave relationships unresolved. Choose **Dependency View** to inspect possible references.
+- Check **Advanced Options** for hidden resource types. A large project can show counts without a thumbnail. If **Import** is disabled, check that at least one usable shape remains.
+- A subnet named “public” needs route evidence before it receives public styling. A security group permission alone does not establish a traffic path.
+
+### A large PNG cannot be exported
+
+Lower the export resolution, export a smaller selection or choose PDF or SVG. The PNG limit is 32,768 pixels per side and 256 MiB of uncompressed image data. Both limits apply after scaling.
+
+### Older InfraCanvas versions cannot open a schema v8 board
+
+InfraCanvas 0.3.0 introduced document schema v8 to support multi-page boards, new shapes, zones, curved connectors, and Shape Data metadata. InfraCanvas 0.4.0 continues to use schema v8. Use the [latest release](https://github.com/RamenPacket84/InfraCanvas/releases/latest) to open boards that an older version rejects.
 
 ### Xcode shows multiple macOS destinations
 
@@ -342,8 +417,9 @@ After creating a connector, InfraCanvas should return to Select mode. If draggin
 
 InfraCanvas is intentionally focused on fast, local-first native macOS diagramming without subscriptions or cloud lock-in.
 
-### Recently Shipped (0.3.x)
+### Recently Shipped
 
+- Offline Terraform import, AWS architecture and dependency views, faster routing and safer exports in v0.4.0
 - Rich shape primitives (cards, pills, diamonds, cylinders, callouts, text labels, and VPC/subnet zones)
 - Curved Bezier connectors, rounded elbows, line jumps, and customizable arrowheads
 - Direct canvas editing (8 resize handles, hover connection ports, inline text editing, smart alignment guides, interactive minimap)
